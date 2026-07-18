@@ -1,6 +1,7 @@
 from pathlib import Path
 import yt_dlp
-
+import os
+import subprocess
 
 def download_youtube_as_wav(url: str) -> str:
     """
@@ -39,4 +40,22 @@ def download_youtube_as_wav(url: str) -> str:
 
     return str(wav_file.resolve())
 
-print(download_youtube_as_wav("https://www.youtube.com/watch?v=r-fBULbTtdM"))
+data=(download_youtube_as_wav("https://www.youtube.com/watch?v=r-fBULbTtdM"))
+
+def convert_to_wav(input_file: str) -> str:
+    output_file = os.path.splitext(input_file)[0] + "_converted.wav"
+
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            input_file,
+            output_file,
+        ],
+        check=True,
+    )
+
+    return output_file
+
+print(convert_to_wav(data))
